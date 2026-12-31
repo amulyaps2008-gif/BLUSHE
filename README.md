@@ -103,13 +103,19 @@ npm run lint
 
 Vite is pre-configured with a relative base path (`base: process.env.VITE_BASE_PATH || './'`) so bundled scripts, styles, and product photography resolve correctly whether hosted at a custom domain or under a repository subpath (`https://<username>.github.io/<repo-name>/`).
 
-1. Push this repository to GitHub with `main` as your default branch.
+1. Push this repository to GitHub with `main` (or `master`) as your default branch.
 2. In your GitHub repository, open **Settings → Pages**.
-3. Under **Build and deployment → Source**, select **GitHub Actions**.
+3. Under **Build and deployment → Source**, select **GitHub Actions** *(do **not** use "Deploy from a branch" with `main / (root)`, because browsers cannot run raw `/src/main.tsx` directly and will show a blank page)*.
 4. Push any commit to `main` (or trigger **Deploy BLUSHE to GitHub Pages** manually from the **Actions** tab).
-5. Your live static storefront will be published automatically.
+5. Your live static storefront will be published automatically from the compiled `dist/` folder.
 
 *(If you prefer deploying to a specific subpath manually, run `VITE_BASE_PATH="/your-repo-name/" npm run build`.)*
+
+### Fixing a Blank Page on GitHub Pages
+
+- Make sure **Settings → Pages → Source** is set to **GitHub Actions** (not **Deploy from a branch**).
+- Check the **Actions** tab and confirm the **Deploy BLUSHE to GitHub Pages** workflow succeeded. If it was skipped or failed before, re-run it from the Actions tab after pushing these changes.
+- Verify the **public/.nojekyll** file is included in your repo so GitHub Pages serves all bundled assets.
 
 ## Notes
 
