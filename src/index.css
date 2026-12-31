@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-grapefruit: #da6c81;
+  --color-grapefruit-soft: #e38698;
+  --color-vanilla: #f5e9d0;
+  --color-vanilla-soft: #faf2e2;
+  --color-raspberry: #bf2b54;
+  --color-raspberry-deep: #971d3f;
+  --color-berry-ink: #360a18;
+  --color-berry-muted: #5d2638;
+  --color-line-vanilla: #e2d1b2;
+  --color-line-grapefruit: #c6586e;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #da6c81;
+    color: #360a18;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #da6c81;
+    color: #360a18;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  button, a, input, select, textarea {
+    outline-color: #bf2b54;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #da6c81;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #bf2b54;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #971d3f;
+}
+
+/* Smooth drawer animation helpers */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideUpSoft {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slide-up {
+  animation: slideUpSoft 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}

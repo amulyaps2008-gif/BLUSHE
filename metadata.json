@@ -1,0 +1,6 @@
+{
+  "name": "BLUSHE",
+  "description": "Your Beauty, Your Ritual. Minimalist luxury skincare, makeup, haircare, and bodycare essentials crafted to celebrate your natural radiance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
